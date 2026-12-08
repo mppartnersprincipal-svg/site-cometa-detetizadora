@@ -5,7 +5,7 @@
   var TOKEN_KEY = 'co-dash-token';
   var LIVE_MS = 30000;
   var CH = { google_ads: 'Google Ads', google_organic: 'Google (orgânico)', instagram: 'Instagram', meta_ads: 'Meta Ads', facebook: 'Facebook', direct: 'Direto', referral: 'Indicação', search_other: 'Outros buscadores', other: 'Outro' };
-  var PAGE = { inicio: 'Home', desentupimento: 'Desentupimento', 'limpa-fossa': 'Limpa fossa', 'caixa-de-gordura': 'Caixa de gordura', hidrojato: 'Hidrojateamento', 'caixa-dagua': "Caixa d'água", dedetizacao: 'Dedetização', privacidade: 'Política de privacidade', erro404: 'Página não encontrada', '?': 'Não identificada' };
+  var PAGE = { inicio: 'Home', desentupimento: 'Desentupimento', 'desentupimento-empresas': 'Desentupimento empresas', 'limpa-fossa': 'Limpa fossa', 'caixa-de-gordura': 'Caixa de gordura', hidrojato: 'Hidrojateamento', 'caixa-dagua': "Caixa d'água", dedetizacao: 'Dedetização', privacidade: 'Política de privacidade', erro404: 'Página não encontrada', '?': 'Não identificada' };
   var CONSENT = { accepted: 'Aceitou', essential: 'Só o essencial', nao_respondeu: 'Não respondeu' };
   // data-secao das seções (prototipo/index.html) + lugares fixos (build/build.js → lugar())
   var SECTION = { flutuante: 'Botão flutuante', barra: 'Barra do celular', header: 'Cabeçalho', rodape: 'Rodapé', footer: 'Rodapé', conteudo: 'Conteúdo', topo: 'Início da página', servicos: 'Serviços', numeros: 'Números', empresas: 'Empresas e condomínios', equipe: 'Equipe e frota', avaliacoes: 'Avaliações', duvidas: 'Dúvidas', quando: 'Quando chamar', como: 'Como funciona', outros: 'Serviços que combinam', oque: 'O que a gente faz', 'antes-depois': 'Antes e depois', area: 'Área de atendimento', final: 'CTA final' };

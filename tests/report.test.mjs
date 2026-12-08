@@ -30,7 +30,7 @@ test('each page has its own funnel: a view on one page never counts on another',
 test('funnel follows the section order of each page, all ending in service area and final CTA', () => {
   assert.deepEqual(SECTIONS.inicio.slice(0, 3), ['topo', 'servicos', 'numeros']);
   assert.deepEqual(SECTIONS['caixa-dagua'].slice(0, 2), ['topo', 'antes-depois']);
-  assert.equal(Object.keys(SECTIONS).length, 7);
+  assert.equal(Object.keys(SECTIONS).length, 8);
   for (const [page, keys] of Object.entries(SECTIONS)) {
     assert.equal(keys[0], 'topo', page);
     assert.deepEqual(keys.slice(-2), ['area', 'final'], page);

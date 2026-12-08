@@ -7,6 +7,7 @@ import { TZ_OFFSET_MS, localDate } from './period.js';
 export const SECTIONS = {
   inicio: ['topo', 'servicos', 'numeros', 'empresas', 'equipe', 'avaliacoes', 'duvidas', 'area', 'final'],
   desentupimento: ['topo', 'oque', 'quando', 'como', 'empresas', 'duvidas', 'outros', 'area', 'final'],
+  'desentupimento-empresas': ['topo', 'numeros', 'oque', 'quando', 'empresas', 'como', 'duvidas', 'outros', 'area', 'final'],
   'limpa-fossa': ['topo', 'quando', 'como', 'empresas', 'duvidas', 'outros', 'area', 'final'],
   'caixa-de-gordura': ['topo', 'quando', 'empresas', 'como', 'duvidas', 'outros', 'area', 'final'],
   hidrojato: ['topo', 'quando', 'empresas', 'como', 'duvidas', 'outros', 'area', 'final'],
@@ -130,7 +131,7 @@ export function clicks(events) {
     .map((c) => { const [text, section, page] = JSON.parse(c.key); return { text, section, page, value: c.value }; });
 }
 
-const PAGE_NAME = { inicio: 'a home', desentupimento: 'a página de desentupimento', 'limpa-fossa': 'a página de limpa fossa', 'caixa-de-gordura': 'a página de caixa de gordura', hidrojato: 'a página de hidrojateamento', 'caixa-dagua': "a página de caixa d'água", dedetizacao: 'a página de dedetização', privacidade: 'a política de privacidade', erro404: 'uma página que não existe' };
+const PAGE_NAME = { inicio: 'a home', desentupimento: 'a página de desentupimento', 'desentupimento-empresas': 'a página de desentupimento para empresas', 'limpa-fossa': 'a página de limpa fossa', 'caixa-de-gordura': 'a página de caixa de gordura', hidrojato: 'a página de hidrojateamento', 'caixa-dagua': "a página de caixa d'água", dedetizacao: 'a página de dedetização', privacidade: 'a política de privacidade', erro404: 'uma página que não existe' };
 export function trail(evs) {
   const steps = [];
   evs.forEach((e) => {

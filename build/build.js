@@ -12,13 +12,14 @@ const proto = fs.readFileSync(path.join(SRC, "index.html"), "utf8");
 const PAGINAS = {
   "inicio": "",
   "desentupimento": "desentupidora-goiania",
+  "desentupimento-empresas": "desentupimento-para-empresas",
   "limpa-fossa": "limpa-fossa-goiania",
   "caixa-de-gordura": "limpeza-caixa-de-gordura",
   "hidrojato": "hidrojateamento-goiania",
   "caixa-dagua": "limpeza-caixa-dagua-goiania",
   "dedetizacao": "dedetizacao-goiania"
 };
-const NOME = {"desentupimento":"Desentupimento","limpa-fossa":"Limpa fossa","caixa-de-gordura":"Limpeza de caixa de gordura","hidrojato":"Hidrojateamento","caixa-dagua":"Limpeza de caixa d'água","dedetizacao":"Dedetização"};
+const NOME = {"desentupimento":"Desentupimento","desentupimento-empresas":"Desentupimento para empresas","limpa-fossa":"Limpa fossa","caixa-de-gordura":"Limpeza de caixa de gordura","hidrojato":"Hidrojateamento","caixa-dagua":"Limpeza de caixa d'água","dedetizacao":"Dedetização"};
 const CIDADES = ["Goiânia","Aparecida de Goiânia","Senador Canedo","Trindade","Goianira","Abadia de Goiás","Santo Antônio de Goiás","Terezópolis de Goiás","Caldazinha","Bonfinópolis","Hidrolândia","Nerópolis","Aragoiânia","Goianápolis","Guapó"];
 const url = v => DOMINIO + "/" + PAGINAS[v];
 
@@ -113,7 +114,7 @@ const RASTREAMENTO = `
 
 const views = {};
 proto.replace(/<section data-view="([\w-]+)"[^>]*>([\s\S]*?)\n<\/section>/g, (m, v, corpo) => { views[v] = corpo; });
-if (Object.keys(views).length !== 7) throw new Error("esperava 7 páginas, achei " + Object.keys(views).length);
+if (Object.keys(views).length !== 8) throw new Error("esperava 8 páginas, achei " + Object.keys(views).length);
 
 // ---------- utilidades ----------
 const semTags = s => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -149,8 +150,9 @@ function heroComPrioridade(corpo) {
 function ldPagina(v, corpo) {
   const grafo = [];
   const trilha = [{"@type":"ListItem","position":1,"name":"Início","item":DOMINIO + "/"}];
+  if (v === "desentupimento-empresas") trilha.push({"@type":"ListItem","position":2,"name":NOME.desentupimento,"item":url("desentupimento")});
   if (NOME[v]) {
-    trilha.push({"@type":"ListItem","position":2,"name":NOME[v],"item":url(v)});
+    trilha.push({"@type":"ListItem","position":trilha.length + 1,"name":NOME[v],"item":url(v)});
     const lead = (corpo.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ""])[1];
     grafo.push({"@type":"Service","name":NOME[v] + " em Goiânia","serviceType":NOME[v],"url":url(v),
       "provider":{"@id":DOMINIO + "/#empresa"},"areaServed":CIDADES.map(c => ({"@type":"City","name":c})),"description":semTags(lead)});

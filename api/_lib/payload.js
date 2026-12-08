@@ -7,7 +7,7 @@ export const EVENTS = new Set([
   'whatsapp_click', 'phone_click', 'cta_click', 'faq_open',
 ]);
 // page_type de cada página (build/build.js → dataLayer.push({ page_type }))
-export const PAGE_TYPES = new Set(['inicio', 'desentupimento', 'limpa-fossa', 'caixa-de-gordura', 'hidrojato', 'caixa-dagua', 'dedetizacao', 'privacidade', 'erro404']);
+export const PAGE_TYPES = new Set(['inicio', 'desentupimento', 'desentupimento-empresas', 'limpa-fossa', 'caixa-de-gordura', 'hidrojato', 'caixa-dagua', 'dedetizacao', 'privacidade', 'erro404']);
 export const MAX_EVENTS = 50;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
